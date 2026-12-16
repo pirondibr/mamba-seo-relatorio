@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Relatório SEO — draluanameireles.com.br</title>
+<style>
+  :root {
+    --bg: #f4f7fa;
+    --surface: #ffffff;
+    --surface2: #eef3f7;
+    --border: #d5dee7;
+    --text: #1a2330;
+    --muted: #5c6b7a;
+    --accent: #0d9488;
+    --pos1: #0d9488;
+    --pos3: #2563eb;
+    --pos5: #b45309;
+    --pos10: #7c3aed;
+    --font: "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(1000px 480px at 8% -8%, #d8f3ef 0%, transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, #dde8f7 0%, transparent 50%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; }
+  .main-tabs { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .main-tab {
+    appearance: none; border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); padding: 0.6rem 1.1rem; border-radius: 10px;
+    cursor: pointer; font-size: 0.9rem; font-weight: 600;
+  }
+  .main-tab:hover { color: var(--text); }
+  .main-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .view { display: none; }
+  .view.active { display: block; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+  }
+  .card .label {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .card .value { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; }
+  .card .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1.15rem;
+  }
+  .panel-h {
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+  }
+  .panel-h h2 { font-size: 1.02rem; font-weight: 650; }
+  .panel-b { padding: 1rem 1.1rem; }
+  .chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .chip {
+    font-size: 0.72rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+  }
+  .empty {
+    border: 1.5px dashed #b7c6d4;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #f8fbfc, #f3f7fa);
+    min-height: 180px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 0.35rem; padding: 1.5rem 1rem;
+  }
+  .empty strong { font-size: 0.98rem; }
+  .empty p { color: var(--muted); font-size: 0.88rem; max-width: 460px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th {
+    text-align: left; padding: 0.6rem 0.8rem; color: var(--muted);
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+    font-weight: 600; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+  th.sortable:hover { color: var(--text); }
+  th.sortable::after { content: " ↕"; opacity: 0.35; font-size: 0.75em; }
+  th.sortable.asc::after { content: " ↑"; opacity: 1; color: var(--accent); }
+  th.sortable.desc::after { content: " ↓"; opacity: 1; color: var(--accent); }
+  td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(213,222,231,0.9);
+    vertical-align: middle;
+  }
+  tr:hover td { background: rgba(13,148,136,0.05); }
+  tr.hidden { display: none; }
+  .rank { color: var(--muted); width: 2.2rem; }
+  .kw { font-weight: 600; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-block; min-width: 2rem; text-align: center;
+    padding: 0.15rem 0.45rem; border-radius: 6px; font-weight: 700; font-size: 0.82rem;
+  }
+  .pos-1 { background: #ccfbf1; color: var(--pos1); }
+  .pos-3 { background: #dbeafe; color: var(--pos3); }
+  .pos-5 { background: #ffedd5; color: var(--pos5); }
+  .pos-10 { background: #ede9fe; color: var(--pos10); }
+  .pos-other { background: var(--surface2); color: var(--muted); }
+  .filters {
+    display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;
+    padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+  }
+  .filter-btn {
+    appearance: none; border: 1px solid var(--border); background: var(--bg);
+    color: var(--muted); padding: 0.35rem 0.7rem; border-radius: 8px;
+    cursor: pointer; font-size: 0.78rem; font-weight: 600;
+  }
+  .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .search {
+    margin-left: auto; padding: 0.4rem 0.7rem; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.85rem; min-width: 180px;
+  }
+  .note { font-size: 0.78rem; color: var(--muted); margin-top: 0.65rem; }
+  .placeholder-row td { color: var(--muted); font-style: italic; }
+  footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.8rem; }
+  @media (max-width: 640px) {
+    .search { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>draluanameireles.com.br</h1>
+    <p class="sub">Dra. Luana Meireles · Search Console recém-conectado · Posições orgânicas atuais (Semrush, Brasil)</p>
+  </header>
+
+  <div class="main-tabs">
+    <button class="main-tab active" data-view="visitas" type="button">1. Visitas (Search Console)</button>
+    <button class="main-tab" data-view="palavras" type="button">2. Posição das palavras</button>
+  </div>
+
+  <section class="view active" id="view-visitas">
+    <div class="cards">
+      <div class="card">
+        <div class="label">Cliques</div>
+        <div class="value">—</div>
+        <div class="hint">Aguardando histórico</div>
+      </div>
+      <div class="card">
+        <div class="label">Impressões</div>
+        <div class="value">—</div>
+        <div class="hint">Aguardando histórico</div>
+      </div>
+      <div class="card">
+        <div class="label">CTR médio</div>
+        <div class="value">—</div>
+        <div class="hint">Aguardando histórico</div>
+      </div>
+      <div class="card">
+        <div class="label">Posição média</div>
+        <div class="value">—</div>
+        <div class="hint">Aguardando histórico</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Cliques e impressões</h2>
+        <div class="chips"><span class="chip">Google Search Console</span></div>
+      </div>
+      <div class="panel-b">
+        <div class="empty">
+          <strong>Os dados de visitas entram aqui</strong>
+          <p>A propriedade do Search Console foi conectada agora. O Google ainda não acumulou histórico de cliques e impressões. O gráfico mensal aparece neste espaço assim que os dados existirem.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Páginas</h2>
+        <div class="chips"><span class="chip">Cliques · impressões · CTR · posição</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Página</th>
+              <th class="num">Cliques</th>
+              <th class="num">Impressões</th>
+              <th class="num">CTR</th>
+              <th class="num">Posição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="placeholder-row">
+              <td colspan="5">A tabela de páginas do site aparece aqui quando o Search Console tiver dados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Consultas</h2>
+        <div class="chips"><span class="chip">O que as pessoas pesquisam no Google</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Consulta</th>
+              <th class="num">Cliques</th>
+              <th class="num">Impressões</th>
+              <th class="num">CTR</th>
+              <th class="num">Posição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="placeholder-row">
+              <td colspan="5">A tabela de consultas aparece aqui quando o Search Console tiver dados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-palavras">
+    <div class="cards">
+      <div class="card">
+        <div class="label">Palavras</div>
+        <div class="value">21</div>
+        <div class="hint">Posição atual no Google</div>
+      </div>
+      <div class="card">
+        <div class="label">Top 3</div>
+        <div class="value">2</div>
+        <div class="hint">Posição 1 a 3</div>
+      </div>
+      <div class="card">
+        <div class="label">Top 10</div>
+        <div class="value">15</div>
+        <div class="hint">Posição 1 a 10</div>
+      </div>
+      <div class="card">
+        <div class="label">11–20</div>
+        <div class="value">4</div>
+        <div class="hint">Segunda página</div>
+      </div>
+      <div class="card">
+        <div class="label">21+</div>
+        <div class="value">2</div>
+        <div class="hint">A partir da posição 21</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Posição atual das palavras</h2>
+        <div class="chips">
+          <span class="chip">Semrush · Brasil</span>
+          <span class="chip">Dezembro 2026</span>
+          <span class="chip" id="visible-count">21 palavras</span>
+        </div>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" type="button" data-band="all">Todas</button>
+        <button class="filter-btn" type="button" data-band="top3">Top 3</button>
+        <button class="filter-btn" type="button" data-band="top10">Top 10</button>
+        <button class="filter-btn" type="button" data-band="11-20">11–20</button>
+        <button class="filter-btn" type="button" data-band="21+">21+</button>
+        <input class="search" id="kw-search" type="search" placeholder="Buscar palavra..." />
+      </div>
+      <div class="table-wrap">
+        <table id="kw-table">
+          <thead>
+            <tr>
+              <th class="rank">#</th>
+              <th class="sortable" data-sort="kw">Palavra</th>
+              <th class="sortable num asc" data-sort="pos">Posição atual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-pos="3"><td class="rank"></td><td class="kw">otomodelação é definitiva</td><td class="num"><span class="badge pos-1">3</span></td></tr>
+            <tr data-pos="3"><td class="rank"></td><td class="kw">otomodelação é definitivo</td><td class="num"><span class="badge pos-1">3</span></td></tr>
+            <tr data-pos="4"><td class="rank"></td><td class="kw">otomodelacao orelha</td><td class="num"><span class="badge pos-3">4</span></td></tr>
+            <tr data-pos="5"><td class="rank"></td><td class="kw">o que é otomodelacao</td><td class="num"><span class="badge pos-3">5</span></td></tr>
+            <tr data-pos="5"><td class="rank"></td><td class="kw">otomodelacao de orelha valor</td><td class="num"><span class="badge pos-3">5</span></td></tr>
+            <tr data-pos="6"><td class="rank"></td><td class="kw">o'que é otomodelacao</td><td class="num"><span class="badge pos-10">6</span></td></tr>
+            <tr data-pos="6"><td class="rank"></td><td class="kw">otomodelação antes e depois</td><td class="num"><span class="badge pos-10">6</span></td></tr>
+            <tr data-pos="6"><td class="rank"></td><td class="kw">otomodelação valor</td><td class="num"><span class="badge pos-10">6</span></td></tr>
+            <tr data-pos="6"><td class="rank"></td><td class="kw">preenchimento temporas antes e depois</td><td class="num"><span class="badge pos-10">6</span></td></tr>
+            <tr data-pos="7"><td class="rank"></td><td class="kw">otomodelacao</td><td class="num"><span class="badge pos-10">7</span></td></tr>
+            <tr data-pos="7"><td class="rank"></td><td class="kw">otomodelacao de orelha</td><td class="num"><span class="badge pos-10">7</span></td></tr>
+            <tr data-pos="7"><td class="rank"></td><td class="kw">otomodelacao o que é</td><td class="num"><span class="badge pos-10">7</span></td></tr>
+            <tr data-pos="7"><td class="rank"></td><td class="kw">otomodelação</td><td class="num"><span class="badge pos-10">7</span></td></tr>
+            <tr data-pos="8"><td class="rank"></td><td class="kw">o que é otomodelação</td><td class="num"><span class="badge pos-10">8</span></td></tr>
+            <tr data-pos="9"><td class="rank"></td><td class="kw">otomodelação de orelhas</td><td class="num"><span class="badge pos-10">9</span></td></tr>
+            <tr data-pos="11"><td class="rank"></td><td class="kw">otomodelação dura quanto tempo</td><td class="num"><span class="badge pos-5">11</span></td></tr>
+            <tr data-pos="12"><td class="rank"></td><td class="kw">otomodelação orelhas</td><td class="num"><span class="badge pos-5">12</span></td></tr>
+            <tr data-pos="17"><td class="rank"></td><td class="kw">harmonização orelha</td><td class="num"><span class="badge pos-5">17</span></td></tr>
+            <tr data-pos="18"><td class="rank"></td><td class="kw">sulco labiomentual</td><td class="num"><span class="badge pos-5">18</span></td></tr>
+            <tr data-pos="30"><td class="rank"></td><td class="kw">sulco nasal</td><td class="num"><span class="badge pos-other">30</span></td></tr>
+            <tr data-pos="43"><td class="rank"></td><td class="kw">otopl</td><td class="num"><span class="badge pos-other">43</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel-b">
+        <p class="note">Só palavra e posição atual. Volume, tráfego e dificuldade ficaram de fora. Quando a mesma palavra vinha repetida no Semrush, ficou a melhor posição. A lista termina em “otomodelação dura quanto tempo” — o trecho colado acabou nessa linha.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Relatório SEO · draluanameireles.com.br · dezembro de 2026</footer>
+</div>
+<script>
+(function () {
+  const tabs = document.querySelectorAll(".main-tab");
+  const views = document.querySelectorAll(".view");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      views.forEach((v) => v.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById("view-" + tab.dataset.view).classList.add("active");
+    });
+  });
+
+  const tbody = document.querySelector("#kw-table tbody");
+  const rows = () => Array.from(tbody.querySelectorAll("tr"));
+  const search = document.getElementById("kw-search");
+  const count = document.getElementById("visible-count");
+  let band = "all";
+  let sortKey = "pos";
+  let sortDir = 1;
+
+  function inBand(pos) {
+    if (band === "all") return true;
+    if (band === "top3") return pos <= 3;
+    if (band === "top10") return pos <= 10;
+    if (band === "11-20") return pos >= 11 && pos <= 20;
+    if (band === "21+") return pos >= 21;
+    return true;
+  }
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    const list = rows();
+    list.sort((a, b) => {
+      if (sortKey === "pos") {
+        const d = Number(a.dataset.pos) - Number(b.dataset.pos);
+        if (d !== 0) return d * sortDir;
+        return a.querySelector(".kw").textContent.localeCompare(b.querySelector(".kw").textContent, "pt");
+      }
+      const d = a.querySelector(".kw").textContent.localeCompare(b.querySelector(".kw").textContent, "pt");
+      return d * sortDir;
+    });
+    list.forEach((row) => tbody.appendChild(row));
+    let n = 0;
+    let shown = 0;
+    list.forEach((row) => {
+      const pos = Number(row.dataset.pos);
+      const kw = row.querySelector(".kw").textContent.toLowerCase();
+      const ok = inBand(pos) && (!q || kw.includes(q));
+      row.classList.toggle("hidden", !ok);
+      if (ok) {
+        shown += 1;
+        n += 1;
+        row.querySelector(".rank").textContent = String(n);
+      }
+    });
+    count.textContent = shown + (shown === 1 ? " palavra" : " palavras");
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      band = btn.dataset.band;
+      apply();
+    });
+  });
+  search.addEventListener("input", apply);
+  document.querySelectorAll("th.sortable").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (sortKey === key) sortDir *= -1;
+      else { sortKey = key; sortDir = key === "pos" ? 1 : 1; }
+      document.querySelectorAll("th.sortable").forEach((h) => h.classList.remove("asc", "desc"));
+      th.classList.add(sortDir === 1 ? "asc" : "desc");
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

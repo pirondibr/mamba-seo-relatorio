@@ -13,6 +13,8 @@ Inclui Visitas GSC, Palavras Semrush e aba **Mercado Livre** (`#report-ml`).
 
 **Clínica Ulisses Odontologia:** https://pirondibr.github.io/mamba-seo-relatorio/ulisses/
 
+**Dra. Luana Meireles:** https://pirondibr.github.io/mamba-seo-relatorio/draluanameireles/
+
 **Repo:** https://github.com/pirondibr/mamba-seo-relatorio
 
 > O repositório é público (necessário para Pages no plano free). Compartilhe o link com cuidado.
