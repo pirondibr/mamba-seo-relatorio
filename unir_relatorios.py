@@ -34,6 +34,8 @@ def prefix_ids(html: str, prefix: str) -> str:
     ids = sorted(set(re.findall(r'id="([^"]+)"', html)), key=len, reverse=True)
     out = html
     for iid in ids:
+        if iid.startswith("smk-"):
+            continue
         out = out.replace(f'id="{iid}"', f'id="{prefix}{iid}"')
     return out
 
@@ -70,12 +72,12 @@ nav = """
   <div class="topnav-inner">
     <div class="topnav-brand">Mamba Digital · SEO</div>
     <div class="topnav-links">
-      <a href="#report-visitas" class="topnav-link active" data-report="visitas">Relatório Visitas</a>
+      <a href="#report-palavras" class="topnav-link active" data-report="palavras">Relatório Palavras</a>
+      <a href="#report-visitas" class="topnav-link" data-report="visitas">Relatório Visitas</a>
       <a href="#report-ia-visitas" class="topnav-link" data-report="ia-visitas">IA Visitas</a>
       <a href="#report-trafego" class="topnav-link" data-report="trafego">Tráfego Semrush</a>
       <a href="#report-paginas" class="topnav-link" data-report="paginas">Páginas Semrush</a>
       <a href="#report-backlinks" class="topnav-link" data-report="backlinks">Backlinks</a>
-      <a href="#report-palavras" class="topnav-link" data-report="palavras">Relatório Palavras</a>
       <a href="#report-ml" class="topnav-link" data-report="ml">Mercado Livre</a>
     </div>
   </div>
@@ -135,6 +137,9 @@ combined = f"""<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mamba Digital · Relatório SEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
 {gsc_style}
 {traf_style}
@@ -186,7 +191,7 @@ combined = f"""<!DOCTYPE html>
 <body>
 {nav}
 
-<section class="report active" id="report-visitas">
+<section class="report" id="report-visitas">
   <div class="cross-link-wrap">
     <a class="cross-link" href="#report-ia-visitas" data-report="ia-visitas">Ir para IA Visitas →</a>
   </div>
@@ -225,7 +230,7 @@ combined = f"""<!DOCTYPE html>
   {bl_body}
 </section>
 
-<section class="report" id="report-palavras">
+<section class="report active" id="report-palavras">
   <div class="cross-link-wrap">
     <a class="cross-link" href="#report-backlinks" data-report="backlinks">← Backlinks</a>
   </div>
@@ -250,9 +255,9 @@ combined = f"""<!DOCTYPE html>
     window.scrollTo({{ top: 0, behavior: 'smooth' }});
   }}
   function fromHash() {{
-    const h = (location.hash || '#report-visitas').replace('#report-', '');
+    const h = (location.hash || '#report-palavras').replace('#report-', '');
     const ok = ['palavras', 'visitas', 'ia-visitas', 'trafego', 'paginas', 'backlinks'];
-    showReport(ok.includes(h) ? h : 'visitas');
+    showReport(ok.includes(h) ? h : 'palavras');
   }}
   document.querySelectorAll('[data-report]').forEach(el => {{
     el.addEventListener('click', (e) => {{
