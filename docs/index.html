@@ -787,6 +787,8 @@
   .tab-panel { display: none; padding: 0.75rem 0 0; }
   .tab-panel.active { display: block; }
   .table-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+  .table-wrap-sticky { max-height: calc(100vh - 220px); overflow: auto; }
+  .table-wrap-sticky th { top: 0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
   th {
     text-align: left;
@@ -158944,6 +158946,7 @@ document.querySelectorAll('.tab').forEach(btn => {
   <div class="main-tabs">
     <button class="main-tab active" data-view="overview">Comparativo geral</button>
     <button class="main-tab" data-view="entered3">Entraram no Top 3 (120)</button>
+    <button class="main-tab" data-view="org3">Top 3 orgânico (50 → 79)</button>
     <button class="main-tab" data-view="entered">Entraram no Top 10 (278)</button>
     <button class="main-tab" data-view="pages">Páginas Backlinks (5)</button>
     <button class="main-tab" data-view="backlinks">Backlinks (87)</button>
@@ -184557,6 +184560,839 @@ document.querySelectorAll('.tab').forEach(btn => {
   </section>
   </div>
 
+  <div class="view" id="p-view-org3">
+    <p class="note">
+      Só palavras com tipo <strong style="color:var(--text)">Organic</strong>, a mesma base que aproxima o gráfico Keywords do Semrush.
+      Julho: <strong style="color:var(--text)">50</strong>.
+      Arquivo mais recente: <strong style="color:var(--text)">79</strong>.
+      O gráfico marca 80 no Top 3 de dezembro.
+    </p>
+    <section class="cards">
+      <div class="card"><div class="label">Top 3 orgânico — Julho</div><div class="value">50</div></div>
+      <div class="card"><div class="label">Top 3 orgânico — arquivo atual</div><div class="value">79</div><div class="delta up">+29 vs Jul</div></div>
+      <div class="card"><div class="label">Entraram</div><div class="value">57</div></div>
+      <div class="card"><div class="label">Saíram</div><div class="value">28</div></div>
+      <div class="card"><div class="label">Continuaram</div><div class="value">22</div></div>
+    </section>
+    <div class="panel">
+      <div class="panel-h">
+        <h2>Entraram no Top 3 orgânico</h2>
+        <div class="chips"><span class="chip">Total <strong>57</strong></span></div>
+      </div>
+      <div class="table-wrap table-wrap-sticky">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Keyword</th>
+              <th class="num">Pos. Jul</th><th>Pos. atual</th>
+              <th class="num">Volume</th><th class="num">Tráfego</th><th class="num">KD</th>
+              <th>Movimento</th><th>Intent</th><th>Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr>
+          <td class="rank">1</td>
+          <td class="kw"><span class="kw-text">mamba</span>
+            <a class="url" href="https://mambadigital.com.br/" target="_blank" rel="noopener">/</a>
+          </td>
+          <td class="num muted">72</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">4.400</td>
+          <td class="num">114</td>
+          <td class="num muted">48</td>
+          <td class="status-up">Subiu de 72</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="kw"><span class="kw-text">o que vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-que-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-que-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">12</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">880</td>
+          <td class="num">57</td>
+          <td class="num muted">31</td>
+          <td class="status-up">Subiu de 12</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="kw"><span class="kw-text">black friday 2025 mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/black-friday-mercado-livre/" target="_blank" rel="noopener">/blog/black-friday-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">480</td>
+          <td class="num">39</td>
+          <td class="num muted">21</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">commercial, navigational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">4</td>
+          <td class="kw"><span class="kw-text">mercado livre na china</span>
+            <a class="url" href="https://mambadigital.com.br/blog/mercado-livre-china/" target="_blank" rel="noopener">/blog/mercado-livre-china/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">260</td>
+          <td class="num">21</td>
+          <td class="num muted">12</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">5</td>
+          <td class="kw"><span class="kw-text">maiores marketplaces do brasil</span>
+            <a class="url" href="https://mambadigital.com.br/blog/maiores-marketplaces-brasil/" target="_blank" rel="noopener">/blog/maiores-marketplaces-brasil/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">320</td>
+          <td class="num">20</td>
+          <td class="num muted">24</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">commercial, informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">6</td>
+          <td class="kw"><span class="kw-text">quais os maiores marketplaces do brasil</span>
+            <a class="url" href="https://mambadigital.com.br/blog/melhores-marketplaces-2025/" target="_blank" rel="noopener">/blog/melhores-marketplaces-2025/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">170</td>
+          <td class="num">13</td>
+          <td class="num muted">12</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">7</td>
+          <td class="kw"><span class="kw-text">shopee ads</span>
+            <a class="url" href="https://mambadigital.com.br/blog/shopee-ads-como-anunciar-na-shopee/" target="_blank" rel="noopener">/blog/shopee-ads-como-anunciar-na-shopee/</a>
+          </td>
+          <td class="num muted">5</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">1.900</td>
+          <td class="num">11</td>
+          <td class="num muted">24</td>
+          <td class="status-up">Subiu de 5</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">8</td>
+          <td class="kw"><span class="kw-text">programa decola</span>
+            <a class="url" href="https://mambadigital.com.br/blog/programa-decola-mercado-livre/" target="_blank" rel="noopener">/blog/programa-decola-mercado-livre/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">480</td>
+          <td class="num">11</td>
+          <td class="num muted">21</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">9</td>
+          <td class="kw"><span class="kw-text">programa decola mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/programa-decola-mercado-livre/" target="_blank" rel="noopener">/blog/programa-decola-mercado-livre/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">1.900</td>
+          <td class="num">11</td>
+          <td class="num muted">28</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">10</td>
+          <td class="kw"><span class="kw-text">mamba tower - imersões presenciais</span>
+            <a class="url" href="https://mambadigital.com.br/" target="_blank" rel="noopener">/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">390</td>
+          <td class="num">10</td>
+          <td class="num muted">38</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational, transactional</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">11</td>
+          <td class="kw"><span class="kw-text">mercadolivre tendencias</span>
+            <a class="url" href="https://mambadigital.com.br/blog/identificando-tendencias-do-mercado-livre/" target="_blank" rel="noopener">/blog/identificando-tendencias-do-mercado-livre/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">720</td>
+          <td class="num">10</td>
+          <td class="num muted">36</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">navigational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">12</td>
+          <td class="kw"><span class="kw-text">como vender na shopee com cpf</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">10</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">110</td>
+          <td class="num">9</td>
+          <td class="num muted">12</td>
+          <td class="status-up">Subiu de 10</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">13</td>
+          <td class="kw"><span class="kw-text">nota fiscal mercado livre comprador</span>
+            <a class="url" href="https://mambadigital.com.br/blog/nota-fiscal-no-mercado-livre/" target="_blank" rel="noopener">/blog/nota-fiscal-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">16</td>
+          <td><span class="badge pos-1">1</span></td>
+          <td class="num">110</td>
+          <td class="num">9</td>
+          <td class="num muted">19</td>
+          <td class="status-up">Subiu de 16</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">14</td>
+          <td class="kw"><span class="kw-text">assessoria digital</span>
+            <a class="url" href="https://mambadigital.com.br/" target="_blank" rel="noopener">/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">210</td>
+          <td class="num">9</td>
+          <td class="num muted">25</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">15</td>
+          <td class="kw"><span class="kw-text">consultor mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/category/mercado-livre/" target="_blank" rel="noopener">/blog/category/mercado-livre/</a>
+          </td>
+          <td class="num muted">5</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">110</td>
+          <td class="num">7</td>
+          <td class="num muted">21</td>
+          <td class="status-up">Subiu de 5</td>
+          <td class="muted">informational, navigational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">16</td>
+          <td class="kw"><span class="kw-text">o q mais vende na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/produtos-mais-vendidos-na-shopee/" target="_blank" rel="noopener">/blog/produtos-mais-vendidos-na-shopee/</a>
+          </td>
+          <td class="num muted">19</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">110</td>
+          <td class="num">7</td>
+          <td class="num muted">23</td>
+          <td class="status-up">Subiu de 19</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">17</td>
+          <td class="kw"><span class="kw-text">principais marketplaces do brasil</span>
+            <a class="url" href="https://mambadigital.com.br/blog/maiores-marketplaces-brasil/" target="_blank" rel="noopener">/blog/maiores-marketplaces-brasil/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">110</td>
+          <td class="num">7</td>
+          <td class="num muted">22</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">commercial, informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">18</td>
+          <td class="kw"><span class="kw-text">mamba assessoria de marketplace comentários</span>
+            <a class="url" href="https://mambadigital.com.br/" target="_blank" rel="noopener">/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">170</td>
+          <td class="num">7</td>
+          <td class="num muted">31</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">19</td>
+          <td class="kw"><span class="kw-text">mercado livre taxas simulador</span>
+            <a class="url" href="https://mambadigital.com.br/blog/simulador-de-custos-do-mercado-livre/" target="_blank" rel="noopener">/blog/simulador-de-custos-do-mercado-livre/</a>
+          </td>
+          <td class="num muted">15</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">320</td>
+          <td class="num">7</td>
+          <td class="num muted">5</td>
+          <td class="status-up">Subiu de 15</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">20</td>
+          <td class="kw"><span class="kw-text">oque e erp</span>
+            <a class="url" href="https://mambadigital.com.br/blog/sistema-erp-o-que-e-para-que-serve/" target="_blank" rel="noopener">/blog/sistema-erp-o-que-e-para-que-serve/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">170</td>
+          <td class="num">7</td>
+          <td class="num muted">41</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">21</td>
+          <td class="kw"><span class="kw-text">modo férias ativado</span>
+            <a class="url" href="https://mambadigital.com.br/blog/modo-ferias-mercado-livre/" target="_blank" rel="noopener">/blog/modo-ferias-mercado-livre/</a>
+          </td>
+          <td class="num muted">14</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">260</td>
+          <td class="num">6</td>
+          <td class="num muted">29</td>
+          <td class="status-up">Subiu de 14</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">22</td>
+          <td class="kw"><span class="kw-text">market places brasil</span>
+            <a class="url" href="https://mambadigital.com.br/blog/maiores-marketplaces-brasil/" target="_blank" rel="noopener">/blog/maiores-marketplaces-brasil/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">140</td>
+          <td class="num">6</td>
+          <td class="num muted">22</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">commercial, informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">23</td>
+          <td class="kw"><span class="kw-text">mercado livre como ganhar dinheiro</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-ganhar-dinheiro-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-ganhar-dinheiro-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">1.000</td>
+          <td class="num">6</td>
+          <td class="num muted">45</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">24</td>
+          <td class="kw"><span class="kw-text">tendenciasmercadolivre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/identificando-tendencias-do-mercado-livre/" target="_blank" rel="noopener">/blog/identificando-tendencias-do-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">5</td>
+          <td class="num muted">31</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">25</td>
+          <td class="kw"><span class="kw-text">como vender na shoppe</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">5</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">1.600</td>
+          <td class="num">4</td>
+          <td class="num muted">36</td>
+          <td class="status-up">Subiu de 5</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">26</td>
+          <td class="kw"><span class="kw-text">como vender pela shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">9</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">1.900</td>
+          <td class="num">4</td>
+          <td class="num muted">28</td>
+          <td class="status-up">Subiu de 9</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">27</td>
+          <td class="kw"><span class="kw-text">o que significa anúncio pausado no mercadolivre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/anuncio-pausado-no-mercado-livre/" target="_blank" rel="noopener">/blog/anuncio-pausado-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">6</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">110</td>
+          <td class="num">4</td>
+          <td class="num muted">14</td>
+          <td class="status-up">Subiu de 6</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">28</td>
+          <td class="kw"><span class="kw-text">entrega direta</span>
+            <a class="url" href="https://mambadigital.com.br/blog/entrega-direta-shopee/" target="_blank" rel="noopener">/blog/entrega-direta-shopee/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">170</td>
+          <td class="num">4</td>
+          <td class="num muted">9</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">29</td>
+          <td class="kw"><span class="kw-text">o que e acos</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-que-e-acos-no-mercado-livre/" target="_blank" rel="noopener">/blog/o-que-e-acos-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">90</td>
+          <td class="num">3</td>
+          <td class="num muted">15</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">30</td>
+          <td class="kw"><span class="kw-text">estoque mercado</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-gerenciar-o-estoque-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-gerenciar-o-estoque-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">3</td>
+          <td class="num muted">18</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">31</td>
+          <td class="kw"><span class="kw-text">maior marketplace do brasil</span>
+            <a class="url" href="https://mambadigital.com.br/blog/maiores-marketplaces-brasil/" target="_blank" rel="noopener">/blog/maiores-marketplaces-brasil/</a>
+          </td>
+          <td class="num muted">25</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">3</td>
+          <td class="num muted">25</td>
+          <td class="status-up">Subiu de 25</td>
+          <td class="muted">commercial, informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">32</td>
+          <td class="kw"><span class="kw-text">como vender pela shoppe</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">4</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">260</td>
+          <td class="num">2</td>
+          <td class="num muted">31</td>
+          <td class="status-up">Subiu de 4</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">33</td>
+          <td class="kw"><span class="kw-text">comissão afiliado mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/programa-afiliados-mercado-livre/" target="_blank" rel="noopener">/blog/programa-afiliados-mercado-livre/</a>
+          </td>
+          <td class="num muted">16</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">110</td>
+          <td class="num">2</td>
+          <td class="num muted">36</td>
+          <td class="status-up">Subiu de 16</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">34</td>
+          <td class="kw"><span class="kw-text">como vender na shoope</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">390</td>
+          <td class="num">2</td>
+          <td class="num muted">32</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">35</td>
+          <td class="kw"><span class="kw-text">mercado livre gold</span>
+            <a class="url" href="https://mambadigital.com.br/blog/mercadolider-o-que-e-e/" target="_blank" rel="noopener">/blog/mercadolider-o-que-e-e/</a>
+          </td>
+          <td class="num muted">18</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">140</td>
+          <td class="num">1</td>
+          <td class="num muted">36</td>
+          <td class="status-up">Subiu de 18</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">36</td>
+          <td class="kw"><span class="kw-text">shopee entrega pelos correios</span>
+            <a class="url" href="https://mambadigital.com.br/blog/envio-na-shopee/" target="_blank" rel="noopener">/blog/envio-na-shopee/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">110</td>
+          <td class="num">1</td>
+          <td class="num muted">24</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">37</td>
+          <td class="kw"><span class="kw-text">anuncio shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/shopee-ads-como-anunciar-na-shopee/" target="_blank" rel="noopener">/blog/shopee-ads-como-anunciar-na-shopee/</a>
+          </td>
+          <td class="num muted">11</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">110</td>
+          <td class="num">1</td>
+          <td class="num muted">23</td>
+          <td class="status-up">Subiu de 11</td>
+          <td class="muted">informational, navigational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">38</td>
+          <td class="kw"><span class="kw-text">ganhar dinheiro mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-ganhar-dinheiro-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-ganhar-dinheiro-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">210</td>
+          <td class="num">1</td>
+          <td class="num muted">39</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">39</td>
+          <td class="kw"><span class="kw-text">ranking shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/produtos-mais-vendidos-na-shopee/" target="_blank" rel="noopener">/blog/produtos-mais-vendidos-na-shopee/</a>
+          </td>
+          <td class="num muted">19</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">140</td>
+          <td class="num">1</td>
+          <td class="num muted">36</td>
+          <td class="status-up">Subiu de 19</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">40</td>
+          <td class="kw"><span class="kw-text">como fazer venda pela shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">140</td>
+          <td class="num">0</td>
+          <td class="num muted">30</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">41</td>
+          <td class="kw"><span class="kw-text">como funciona venda pela shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">30</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">42</td>
+          <td class="kw"><span class="kw-text">como.vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">29</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">43</td>
+          <td class="kw"><span class="kw-text">o&#x27;que preciso para vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">2</span></td>
+          <td class="num">140</td>
+          <td class="num">0</td>
+          <td class="num muted">25</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">44</td>
+          <td class="kw"><span class="kw-text">começar a vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">29</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">45</td>
+          <td class="kw"><span class="kw-text">como anunciar produtos na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/shopee-ads-como-anunciar-na-shopee/" target="_blank" rel="noopener">/blog/shopee-ads-como-anunciar-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">35</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">46</td>
+          <td class="kw"><span class="kw-text">como comecar vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">31</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">47</td>
+          <td class="kw"><span class="kw-text">como faco para vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">140</td>
+          <td class="num">0</td>
+          <td class="num muted">31</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">48</td>
+          <td class="kw"><span class="kw-text">como fazer para vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">9</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">390</td>
+          <td class="num">0</td>
+          <td class="num muted">31</td>
+          <td class="status-up">Subiu de 9</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">49</td>
+          <td class="kw"><span class="kw-text">como funciona devolução mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-e-feita-a-devolucao-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-e-feita-a-devolucao-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">5</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">170</td>
+          <td class="num">0</td>
+          <td class="num muted">23</td>
+          <td class="status-up">Subiu de 5</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">50</td>
+          <td class="kw"><span class="kw-text">como ganhar dinheiro no mercadolivre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-ganhar-dinheiro-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-ganhar-dinheiro-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">11</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">170</td>
+          <td class="num">0</td>
+          <td class="num muted">41</td>
+          <td class="status-up">Subiu de 11</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">51</td>
+          <td class="kw"><span class="kw-text">como ganhar dinheiro pelo mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/como-ganhar-dinheiro-no-mercado-livre/" target="_blank" rel="noopener">/blog/como-ganhar-dinheiro-no-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">38</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">52</td>
+          <td class="kw"><span class="kw-text">como trabalhar vendendo na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">—</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">53</td>
+          <td class="kw"><span class="kw-text">como vender na shope</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">33</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">54</td>
+          <td class="kw"><span class="kw-text">o que é centro logístico shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/centro-logistico-da-shopee/" target="_blank" rel="noopener">/blog/centro-logistico-da-shopee/</a>
+          </td>
+          <td class="num muted">5</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">23</td>
+          <td class="status-up">Subiu de 5</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">55</td>
+          <td class="kw"><span class="kw-text">o&#x27;que é centro logistico shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/centro-logistico-da-shopee/" target="_blank" rel="noopener">/blog/centro-logistico-da-shopee/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">110</td>
+          <td class="num">0</td>
+          <td class="num muted">29</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">56</td>
+          <td class="kw"><span class="kw-text">passo a passo para vender na shopee</span>
+            <a class="url" href="https://mambadigital.com.br/blog/o-guia-para-vender-na-shopee/" target="_blank" rel="noopener">/blog/o-guia-para-vender-na-shopee/</a>
+          </td>
+          <td class="num muted">7</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">110</td>
+          <td class="num">0</td>
+          <td class="num muted">29</td>
+          <td class="status-up">Subiu de 7</td>
+          <td class="muted">informational</td>
+          <td class="muted">Organic</td>
+        </tr>
+        <tr>
+          <td class="rank">57</td>
+          <td class="kw"><span class="kw-text">shoppe mercado livre</span>
+            <a class="url" href="https://mambadigital.com.br/blog/shopee-mercado-livre/" target="_blank" rel="noopener">/blog/shopee-mercado-livre/</a>
+          </td>
+          <td class="num muted">—</td>
+          <td><span class="badge pos-3">3</span></td>
+          <td class="num">90</td>
+          <td class="num">0</td>
+          <td class="num muted">31</td>
+          <td class="status-new">Nova no orgânico</td>
+          <td class="muted">commercial, informational</td>
+          <td class="muted">Organic</td>
+        </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <div class="view" id="p-view-entered3">
     <p class="note">
       <strong style="color:var(--text)">120 palavras</strong> que <strong style="color:var(--up)">não estavam no Top 3 em Julho</strong>
@@ -184567,7 +185403,7 @@ document.querySelectorAll('.tab').forEach(btn => {
         <h2>Entraram no Top 3</h2>
         <div class="chips"><span class="chip">Total <strong>120</strong></span></div>
       </div>
-      <div class="table-wrap" style="max-height:none">
+      <div class="table-wrap table-wrap-sticky">
         <table>
           <thead>
             <tr>
@@ -192579,7 +193415,7 @@ document.querySelectorAll('.tab').forEach(btn => {
 
 
   <footer>
-    Gerado em 21/12/2026 12:56 · Fonte: Semrush Organic Positions · mambadigital.com.br
+    Gerado em 21/12/2026 13:05 · Fonte: Semrush Organic Positions · mambadigital.com.br
   </footer>
 </div>
 <script>
